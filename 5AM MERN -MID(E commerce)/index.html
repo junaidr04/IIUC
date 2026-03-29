@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAVEN — Curated Goods</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============================================
+       Hidden state inputs — must be first siblings
+       so the ~ combinator can reach all sections
+       ============================================ -->
+    <input type="checkbox" id="menu-toggle" class="state-input">
+    <input type="checkbox" id="added-1" class="state-input">
+    <input type="checkbox" id="added-2" class="state-input">
+    <input type="checkbox" id="added-3" class="state-input">
+    <input type="checkbox" id="added-4" class="state-input">
+    <input type="checkbox" id="added-5" class="state-input">
+    <input type="checkbox" id="added-6" class="state-input">
+    <input type="checkbox" id="added-7" class="state-input">
+    <input type="checkbox" id="added-8" class="state-input">
+    <input type="radio" name="filter" id="filter-all" class="state-input" checked>
+    <input type="radio" name="filter" id="filter-new" class="state-input">
+    <input type="radio" name="filter" id="filter-popular" class="state-input">
+    <input type="radio" name="filter" id="filter-sale" class="state-input">
+    <input type="checkbox" id="nl-toggle" class="state-input">
+
+    <!-- Grain overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- ============================================
+       Navigation
+       ============================================ -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0c0b09]/90 backdrop-blur-md border-b border-[#2a2824]">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+
+                <!-- Logo -->
+                <a href="#"
+                    class="font-serif text-2xl tracking-wide text-[#f5f3ef] hover:text-[#c9a87c] transition-colors">MAVEN</a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#" class="nav-link text-sm">Shop</a>
+                    <a href="#" class="nav-link text-sm">Collections</a>
+                    <a href="#" class="nav-link text-sm">About</a>
+                    <a href="#" class="nav-link text-sm">Contact</a>
+                </div>
+
+                <!-- Right actions -->
+                <div class="flex items-center gap-6">
+
+                    <!-- Search -->
+                    <div class="hidden lg:block relative">
+                        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8a867d]" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" placeholder="Search..." class="search-input w-56 rounded-none text-sm">
+                    </div>
+
+                    <!-- Account -->
+                    <a href="#" class="text-[#8a867d] hover:text-[#f5f3ef] transition-colors" aria-label="Account">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </a>
+
+                    <!-- Cart -->
+                    <a href="#" class="relative text-[#8a867d] hover:text-[#f5f3ef] transition-colors"
+                        aria-label="Shopping cart">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span class="cart-badge"></span>
+                    </a>
+
+                    <!-- Mobile hamburger (label toggles #menu-toggle checkbox) -->
+                    <label for="menu-toggle" class="md:hidden cursor-pointer select-none" aria-label="Menu">
+                        <span class="hamburger-line line1"></span>
+                        <span class="hamburger-line line2"></span>
+                        <span class="hamburger-line line3"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu panel -->
+        <div id="mobileMenu" class="mobile-menu-panel bg-[#0c0b09] border-t border-[#2a2824] px-6 py-6">
+            <div class="flex flex-col gap-4">
+                <a href="#" class="text-[#f5f3ef] py-2 text-lg">Shop</a>
+                <a href="#" class="text-[#f5f3ef] py-2 text-lg">Collections</a>
+                <a href="#" class="text-[#f5f3ef] py-2 text-lg">About</a>
+                <a href="#" class="text-[#f5f3ef] py-2 text-lg">Contact</a>
+                <div class="pt-4 border-t border-[#2a2824]">
+                    <div class="relative mt-2">
+                        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8a867d]" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" placeholder="Search..." class="search-input w-full rounded-none text-sm">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+       Hero Section
+       ============================================ -->
+    <section class="hero-bg min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <div class="glow-accent top-20 right-0 opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-6 py-20 w-full">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+                <!-- Left content -->
+                <div class="order-2 lg:order-1">
+                    <p class="text-[#c9a87c] text-sm tracking-[0.3em] uppercase mb-6 opacity-0 animate-fade-in-up">New
+                        Season 2024</p>
+                    <h1
+                        class="font-serif text-5xl md:text-7xl lg:text-8xl text-[#f5f3ef] leading-[0.95] mb-8 opacity-0 animate-fade-in-up stagger-1">
+                        Curated<br><span class="italic text-[#c9a87c]">Essentials</span>
+                    </h1>
+                    <p
+                        class="text-[#8a867d] text-lg md:text-xl max-w-md mb-10 leading-relaxed opacity-0 animate-fade-in-up stagger-2">
+                        Thoughtfully selected pieces for the modern lifestyle. Quality craftsmanship meets timeless
+                        design.
+                    </p>
+                    <div class="flex flex-wrap gap-4 opacity-0 animate-fade-in-up stagger-3">
+                        <a href="#products" class="btn-primary rounded-none">Explore Collection</a>
+                        <a href="#categories" class="btn-outline rounded-none">View Categories</a>
+                    </div>
+                    <div
+                        class="flex gap-12 mt-16 pt-8 border-t border-[#2a2824] opacity-0 animate-fade-in-up stagger-4">
+                        <div>
+                            <p class="font-serif text-3xl text-[#c9a87c]">847</p>
+                            <p class="text-[#8a867d] text-sm mt-1">Products</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-3xl text-[#c9a87c]">12k+</p>
+                            <p class="text-[#8a867d] text-sm mt-1">Happy Customers</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-3xl text-[#c9a87c]">4.9</p>
+                            <p class="text-[#8a867d] text-sm mt-1">Avg Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right image -->
+                <div class="order-1 lg:order-2 opacity-0 animate-scale-in stagger-2">
+                    <div class="relative">
+                        <div class="aspect-[4/5] bg-[#171614] rounded-sm overflow-hidden border border-[#2a2824]">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&auto=format&fit=crop&q=80"
+                                alt="Featured product display" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 bg-[#141311] border border-[#2a2824] p-6 rounded-sm">
+                            <p class="text-[#c9a87c] text-xs tracking-[0.2em] uppercase mb-1">Featured</p>
+                            <p class="text-[#f5f3ef] font-serif text-lg">Winter Collection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       Categories Section
+       ============================================ -->
+    <section id="categories" class="py-24 bg-[#0c0b09]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-reveal>
+                <p class="text-[#c9a87c] text-sm tracking-[0.3em] uppercase mb-4">Browse</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-[#f5f3ef]">Shop by Category</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6" data-reveal>
+                <a href="#" class="category-card aspect-[3/4] rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80"
+                        alt="Accessories category" class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-serif text-2xl text-[#f5f3ef]">Accessories</h3>
+                        <p class="text-[#8a867d] text-sm mt-1">124 Products</p>
+                    </div>
+                </a>
+                <a href="#" class="category-card aspect-[3/4] rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600&auto=format&fit=crop&q=80"
+                        alt="Apparel category" class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-serif text-2xl text-[#f5f3ef]">Apparel</h3>
+                        <p class="text-[#8a867d] text-sm mt-1">389 Products</p>
+                    </div>
+                </a>
+                <a href="#" class="category-card aspect-[3/4] rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&fit=crop&q=80"
+                        alt="Home Goods category" class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-serif text-2xl text-[#f5f3ef]">Home Goods</h3>
+                        <p class="text-[#8a867d] text-sm mt-1">234 Products</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       Products Section
+       ============================================ -->
+    <section id="products" class="py-24 bg-[#0c0b09]">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+                <div data-reveal>
+                    <p class="text-[#c9a87c] text-sm tracking-[0.3em] uppercase mb-4">Featured</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-[#f5f3ef]">New Arrivals</h2>
+                </div>
+
+                <!-- Filter bar — labels for radio inputs -->
+                <div class="filter-bar flex gap-1 border-b border-[#2a2824]" data-reveal>
+                    <label for="filter-all" class="filter-tab">All</label>
+                    <label for="filter-new" class="filter-tab">New</label>
+                    <label for="filter-popular" class="filter-tab">Popular</label>
+                    <label for="filter-sale" class="filter-tab">Sale</label>
+                </div>
+            </div>
+
+            <!-- Products grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal>
+
+                <!-- Product 1 — Minimalist Watch (New) -->
+                <div class="product-card pc1 f-new rounded-sm">
+                    <div class="product-image aspect-square">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=80"
+                            alt="Minimalist Watch" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-[#f5f3ef] font-medium">Minimalist Watch</h3>
+                            <span class="text-xs px-2 py-1 bg-[#2a2824] text-[#c9a87c] rounded-sm">New</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#c9a87c] font-medium">$289</span>
+                        </div>
+                        <label for="added-1" class="quick-add-label">
+                            <span class="add-default">Add to Cart</span>
+                            <span class="added-label">Added &#10003;</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Product 2 — Leather Tote Bag (Sale) -->
+                <div class="product-card pc2 f-sale rounded-sm">
+                    <div class="product-image aspect-square">
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&auto=format&fit=crop&q=80"
+                            alt="Leather Tote Bag" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-[#f5f3ef] font-medium">Leather Tote Bag</h3>
+                            <span class="text-xs px-2 py-1 bg-[#8b5a5a] text-[#f5f3ef] rounded-sm">Sale</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#c9a87c] font-medium">$195</span>
+                            <span class="text-[#8a867d] line-through text-sm">$260</span>
+                        </div>
+                        <label for="added-2" class="quick-add-label">
+                            <span class="add-default">Add to Cart</span>
+                            <span class="added-label">Added &#10003;</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Product 3 — Ceramic Vase Set (Popular) -->
+                <div class="product-card pc3 f-popular rounded-sm">
+                    <div class="product-image aspect-square">
+                        <img src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=500&auto=format&fit=crop&q=80"
+                            alt="Ceramic Vase Set" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-[#f5f3ef] font-medium">Ceramic Vase Set</h3>
+                            <span class="text-xs px-2 py-1 bg-[#2a2824] text-[#c9a87c] rounded-sm">Popular</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#c9a87c] font-medium">$84</span>
+                        </div>
+                        <label for="added-3" class="quick-add-label">
+                            <span class="add-default">Add to Cart</span>
+                            <span class="added-label">Added &#10003;</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Product 4 — Wool Throw Blanket (New) -->
+                <div class="product-card pc4 f-new rounded-sm">
+                    <div class="product-image aspect-square">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&auto=format&fit=crop&q=80"
+                            alt="Wool Throw Blanket" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-[#f5f3ef] font-medium">Wool Throw Blanket</h3>
+                            <span class="text-xs px-2 py-1 bg-[#2a2824] text-[#c9a87c] rounded-sm">New</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#c9a87c] font-medium">$165</span>
+                        </div>
+                        <label for="added-4" class="quick-add-label">
+                            <span class="add-default">Add to Cart</span>
+                            <span class="added-label">Added &#10003;</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Product 5 — Brass Desk Lamp (Sale) -->
+                <div class="product-card pc5 f-sale rounded-sm">
+                    <div class="product-image aspect-square">
+                        <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&auto=format&fit=crop&q=80"
+                            alt="Brass Desk Lamp" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-[#f5f3ef] font-medium">Brass Desk Lamp</h3>
+                            <span class="text-xs px-2 py-1 bg-[#8b5a5a] text-[#f5f3ef] rounded-sm">Sale</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#c9a87c] font-medium">$210</span>
+                            <span class="text-[#8a867d] line-through text-sm">$280</span>
+                        </div>
+                        <label for="added-5" class="quick-add-label">
+                            <span class="add-default">Add to Cart</span>
+                            <span class="added-label">Added &#10003;</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Product 6 — Linen Cushion Cover (Popular) -->
+                <div class="product-card pc6 f-popular rounded-sm">
+                    <div class="product-image aspect-square">
+                        <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=500&auto=format&fit=crop&q=80"
+                            alt="Linen Cushion Cover" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-[#f5f3ef] font-medium">Linen Cushion Cover</h3>
+                            <span class="text-xs px-2 py-1 bg-[#2a2824] text-[#c9a87c] rounded-sm">Popular</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#c9a87c] font-medium">$48</span>
+                        </div>
+                        <label for="added-6" class="quick-add-label">
+                            <span class="add-default">Add to Cart</span>
+                            <span class="added-label">Added &#10003;</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Product 7 — Oak Picture Frame (New) -->
+                <div class="product-card pc7 f-new rounded-sm">
+                    <div class="product-image aspect-square">
+                        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=500&auto=format&fit=crop&q=80"
+                            alt="Oak Picture Frame" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-[#f5f3ef] font-medium">Oak Picture Frame</h3>
+                            <span class="text-xs px-2 py-1 bg-[#2a2824] text-[#c9a87c] rounded-sm">New</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#c9a87c] font-medium">$65</span>
+                        </div>
+                        <label for="added-7" class="quick-add-label">
+                            <span class="add-default">Add to Cart</span>
+                            <span class="added-label">Added &#10003;</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Product 8 — Scented Candle Duo (Sale) -->
+                <div class="product-card pc8 f-sale rounded-sm">
+                    <div class="product-image aspect-square">
+                        <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=80"
+                            alt="Scented Candle Duo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-[#f5f3ef] font-medium">Scented Candle Duo</h3>
+                            <span class="text-xs px-2 py-1 bg-[#8b5a5a] text-[#f5f3ef] rounded-sm">Sale</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#c9a87c] font-medium">$42</span>
+                            <span class="text-[#8a867d] line-through text-sm">$56</span>
+                        </div>
+                        <label for="added-8" class="quick-add-label">
+                            <span class="add-default">Add to Cart</span>
+                            <span class="added-label">Added &#10003;</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- View all -->
+            <div class="text-center mt-16" data-reveal>
+                <a href="#" class="btn-outline rounded-none inline-block">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       Feature Banner
+       ============================================ -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0c0b09] via-[#171614] to-[#0c0b09]"></div>
+        <div class="glow-accent left-1/2 -translate-x-1/2 opacity-30"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10" data-reveal>
+            <p class="text-[#c9a87c] text-sm tracking-[0.3em] uppercase mb-6">Premium Quality</p>
+            <h2 class="font-serif text-4xl md:text-6xl text-[#f5f3ef] mb-6">Crafted with <span
+                    class="italic">Intention</span></h2>
+            <p class="text-[#8a867d] text-lg max-w-2xl mx-auto mb-10">
+                Every piece in our collection is selected for its exceptional craftsmanship, sustainable sourcing, and
+                timeless appeal.
+            </p>
+            <div class="flex flex-wrap justify-center gap-8">
+                <div class="flex items-center gap-3">
+                    <svg class="w-6 h-6 text-[#c9a87c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="text-[#f5f3ef]">Free Shipping</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <svg class="w-6 h-6 text-[#c9a87c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="text-[#f5f3ef]">30-Day Returns</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <svg class="w-6 h-6 text-[#c9a87c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="text-[#f5f3ef]">Secure Checkout</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       Testimonials
+       ============================================ -->
+    <section class="py-24 bg-[#0c0b09]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-reveal>
+                <p class="text-[#c9a87c] text-sm tracking-[0.3em] uppercase mb-4">Testimonials</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-[#f5f3ef]">What Our Customers Say</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8" data-reveal>
+
+                <div class="testimonial-card bg-[#141311] border border-[#2a2824] p-8 rounded-sm">
+                    <div class="flex gap-1 mb-6">
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                    </div>
+                    <p class="text-[#f5f3ef] mb-6 leading-relaxed">"The quality exceeded my expectations. Each piece
+                        feels premium and the attention to detail is remarkable."</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#2a2824] flex items-center justify-center text-[#c9a87c] font-serif">
+                            A</div>
+                        <div>
+                            <p class="text-[#f5f3ef] text-sm">Alexandra M.</p>
+                            <p class="text-[#8a867d] text-xs">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-[#141311] border border-[#2a2824] p-8 rounded-sm">
+                    <div class="flex gap-1 mb-6">
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                    </div>
+                    <p class="text-[#f5f3ef] mb-6 leading-relaxed">"Fast shipping, beautiful packaging, and the products
+                        look even better in person. Maven is my go-to for gifts."</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#2a2824] flex items-center justify-center text-[#c9a87c] font-serif">
+                            J</div>
+                        <div>
+                            <p class="text-[#f5f3ef] text-sm">James T.</p>
+                            <p class="text-[#8a867d] text-xs">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-[#141311] border border-[#2a2824] p-8 rounded-sm">
+                    <div class="flex gap-1 mb-6">
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <svg class="w-5 h-5 text-[#c9a87c]" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                    </div>
+                    <p class="text-[#f5f3ef] mb-6 leading-relaxed">"Finally, a store that understands minimalism without
+                        sacrificing quality. The curation here is impeccable."</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#2a2824] flex items-center justify-center text-[#c9a87c] font-serif">
+                            S</div>
+                        <div>
+                            <p class="text-[#f5f3ef] text-sm">Sarah K.</p>
+                            <p class="text-[#8a867d] text-xs">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       Newsletter
+       ============================================ -->
+    <section id="newsletter" class="py-24 bg-[#171614]">
+        <div class="max-w-2xl mx-auto px-6 text-center" data-reveal>
+            <p class="text-[#c9a87c] text-sm tracking-[0.3em] uppercase mb-4">Newsletter</p>
+            <h2 class="font-serif text-4xl md:text-5xl text-[#f5f3ef] mb-4">Stay in the Loop</h2>
+            <p class="text-[#8a867d] mb-8">Subscribe for early access to new arrivals, exclusive offers, and curated
+                content.</p>
+            <div class="nl-form-wrap flex flex-col sm:flex-row gap-4 transition-opacity duration-300">
+                <input type="email" placeholder="Enter your email"
+                    class="newsletter-input flex-1 text-center sm:text-left">
+                <label for="nl-toggle"
+                    class="btn-primary rounded-none whitespace-nowrap cursor-pointer text-center">Subscribe</label>
+            </div>
+            <p class="nl-success text-[#7cb87c] mt-4 text-sm">Thank you for subscribing!</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+       Footer
+       ============================================ -->
+    <footer class="bg-[#0c0b09] border-t border-[#2a2824]">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div>
+                    <a href="#"
+                        class="font-serif text-2xl text-[#f5f3ef] hover:text-[#c9a87c] transition-colors">MAVEN</a>
+                    <p class="text-[#8a867d] mt-4 text-sm leading-relaxed">Curated goods for the modern lifestyle.
+                        Quality craftsmanship meets timeless design.</p>
+                </div>
+                <div>
+                    <h4 class="text-[#f5f3ef] text-sm font-medium tracking-[0.1em] uppercase mb-4">Shop</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors text-sm">All
+                                Products</a></li>
+                        <li><a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors text-sm">New
+                                Arrivals</a></li>
+                        <li><a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors text-sm">Best
+                                Sellers</a></li>
+                        <li><a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors text-sm">Sale</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-[#f5f3ef] text-sm font-medium tracking-[0.1em] uppercase mb-4">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors text-sm">Contact
+                                Us</a></li>
+                        <li><a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors text-sm">Shipping
+                                Info</a></li>
+                        <li><a href="#"
+                                class="text-[#8a867d] hover:text-[#c9a87c] transition-colors text-sm">Returns</a></li>
+                        <li><a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors text-sm">FAQ</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-[#f5f3ef] text-sm font-medium tracking-[0.1em] uppercase mb-4">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors"
+                            aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors" aria-label="Twitter">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors"
+                            aria-label="Pinterest">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="border-t border-[#2a2824] mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-[#8a867d] text-sm">2024 Maven. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors text-sm">Privacy Policy</a>
+                    <a href="#" class="text-[#8a867d] hover:text-[#c9a87c] transition-colors text-sm">Terms of
+                        Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
