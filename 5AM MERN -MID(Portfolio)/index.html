@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Junaid Bin Jahangir | Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="min-h-screen">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-opacity-80" style="background-color: var(--bg);">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="font-mono text-lg font-semibold" style="color: var(--accent);">JBJ</a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link text-sm">About</a>
+        <a href="#skills" class="nav-link text-sm">Skills</a>
+        <a href="#projects" class="nav-link text-sm">Projects</a>
+        <a href="#stats" class="nav-link text-sm">Stats</a>
+        <a href="#contact" class="nav-link text-sm">Contact</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden p-2" id="mobileMenuBtn" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu fixed inset-y-0 right-0 w-64 z-50 md:hidden" style="background-color: var(--card);"
+    id="mobileMenu">
+    <div class="p-6">
+      <button class="mb-8" id="closeMenuBtn" aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="flex flex-col gap-6">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#stats" class="nav-link">Stats</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center grid-bg overflow-hidden">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="max-w-6xl mx-auto px-6 py-32 relative z-10">
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-12">
+        <!-- Profile Image -->
+        <div class="animate-in shrink-0">
+          <img src="profile1.jpg" alt="Junaid Bin Jahangir" class="profile-img">
+        </div>
+
+        <div class="max-w-2xl text-center md:text-left">
+          <p class="font-mono text-sm mb-4 animate-in delay-1" style="color: var(--accent);">// Hello, World</p>
+
+          <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-in delay-2" style="line-height: 1.1;">
+            Junaid Bin<br>Jahangir
+          </h1>
+
+          <p class="text-xl md:text-2xl mb-4 animate-in delay-3" style="color: var(--fg-muted);">
+            Aspiring Software Engineer
+          </p>
+
+          <p class="text-lg mb-8 animate-in delay-4" style="color: var(--fg-muted);">
+            Crafting elegant solutions through code. Passionate about Data Structures, Algorithms, and building software
+            that makes a difference.
+          </p>
+
+          <div class="flex flex-wrap gap-4 justify-center md:justify-start animate-in delay-5">
+            <a href="#projects" class="btn-primary">
+              <span>View Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+            </a>
+            <a href="https://github.com/junaidr04" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+
+          <div class="mt-12 flex items-center gap-6 justify-center md:justify-start animate-in delay-6">
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-green-500" style="animation: pulse 2s infinite;"></div>
+              <span class="text-sm" style="color: var(--fg-muted);">Open to opportunities</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-in delay-7">
+      <div class="flex flex-col items-center gap-2" style="color: var(--fg-muted);">
+        <span class="text-xs">Scroll</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          class="animate-bounce">
+          <path d="M12 5v14M19 12l-7 7-7-7" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 relative">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <p class="font-mono text-sm mb-2" style="color: var(--accent);">// About Me</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-12">Building the future, one algorithm at a time</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <div class="card p-8">
+            <p class="text-lg mb-6" style="color: var(--fg-muted);">
+              I'm a Computer Science student with a deep passion for solving complex problems through elegant code. My
+              journey in software engineering began with curiosity about how systems work, and has evolved into a
+              dedicated pursuit of excellence.
+            </p>
+            <p class="text-lg mb-6" style="color: var(--fg-muted);">
+              I spend my time mastering Data Structures and Algorithms, participating in competitive programming, and
+              building projects that challenge me to grow. My goal is to contribute to impactful products at companies
+              like Google, where innovation meets scale.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag">Problem Solver</span>
+              <span class="skill-tag">Quick Learner</span>
+              <span class="skill-tag">Team Player</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal grid grid-cols-2 gap-4">
+          <div class="card p-6 text-center">
+            <div class="stat-number" id="problemCount">500+</div>
+            <p class="text-sm mt-2" style="color: var(--fg-muted);">Problems Solved</p>
+          </div>
+          <div class="card p-6 text-center">
+            <div class="stat-number">3+</div>
+            <p class="text-sm mt-2" style="color: var(--fg-muted);">Years Coding</p>
+          </div>
+          <div class="card p-6 text-center">
+            <div class="stat-number">10+</div>
+            <p class="text-sm mt-2" style="color: var(--fg-muted);">Projects Built</p>
+          </div>
+          <div class="card p-6 text-center">
+            <div class="stat-number">100%</div>
+            <p class="text-sm mt-2" style="color: var(--fg-muted);">Dedication</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-24 relative" style="background-color: var(--bg-secondary);">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <p class="font-mono text-sm mb-2" style="color: var(--accent);">// Skills</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-12">Technologies I work with</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal" id="skillsGrid">
+        <!-- Skills will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-24 relative">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <p class="font-mono text-sm mb-2" style="color: var(--accent);">// Projects</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-12">Featured work from GitHub</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 reveal" id="projectsGrid">
+        <!-- Projects will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- GitHub Stats Section -->
+  <section id="stats" class="py-24 relative" style="background-color: var(--bg-secondary);">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <p class="font-mono text-sm mb-2" style="color: var(--accent);">// GitHub Activity</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-12">Contribution Statistics</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 reveal">
+        <div class="card p-6">
+          <img
+            src="https://github-readme-stats.vercel.app/api?username=junaidr04&show_icons=true&theme=transparent&hide_border=true&title_color=00d4aa&text_color=94a3b8&icon_color=00d4aa"
+            alt="GitHub Stats" class="w-full" loading="lazy">
+        </div>
+        <div class="card p-6">
+          <img
+            src="https://github-readme-streak-stats.herokuapp.com/?user=junaidr04&theme=transparent&hide_border=true&stroke=00d4aa&ring=00d4aa&fire=00d4aa&currStreakLabel=00d4aa"
+            alt="GitHub Streak" class="w-full" loading="lazy">
+        </div>
+      </div>
+
+      <div class="card p-6 mt-6 reveal">
+        <img
+          src="https://github-readme-activity-graph.vercel.app/graph?username=junaidr04&theme=github-compact&hide_border=true&bg_color=151c2c&color=00d4aa&line=00d4aa&point=ffffff"
+          alt="Activity Graph" class="w-full" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section id="achievements" class="py-24 relative">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <p class="font-mono text-sm mb-2" style="color: var(--accent);">// Learning Journey</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-12">Achievements & Focus Areas</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12 reveal">
+        <div>
+          <h3 class="text-xl font-semibold mb-6">Current Focus</h3>
+          <div class="space-y-6">
+            <div class="timeline-item pb-6">
+              <h4 class="font-semibold mb-1">Data Structures & Algorithms</h4>
+              <p class="text-sm" style="color: var(--fg-muted);">Solving complex problems on LeetCode and other
+                platforms. Focused on optimization and efficient solutions.</p>
+            </div>
+            <div class="timeline-item pb-6">
+              <h4 class="font-semibold mb-1">System Design</h4>
+              <p class="text-sm" style="color: var(--fg-muted);">Learning to design scalable systems. Understanding
+                distributed architectures and microservices.</p>
+            </div>
+            <div class="timeline-item pb-6">
+              <h4 class="font-semibold mb-1">Competitive Programming</h4>
+              <p class="text-sm" style="color: var(--fg-muted);">Participating in coding contests to improve
+                problem-solving speed and accuracy.</p>
+            </div>
+            <div class="timeline-item">
+              <h4 class="font-semibold mb-1">Full Stack Development</h4>
+              <p class="text-sm" style="color: var(--fg-muted);">Building end-to-end applications. Exploring modern
+                frameworks and best practices.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-6">Goals</h3>
+          <div class="card p-6 space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center"
+                style="background-color: var(--accent-dim);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  style="color: var(--accent);">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-medium">Land a role at Google</p>
+                <p class="text-sm" style="color: var(--fg-muted);">Dream company, working on impactful products</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center"
+                style="background-color: var(--accent-dim);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  style="color: var(--accent);">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-medium">Master Algorithm Design</p>
+                <p class="text-sm" style="color: var(--fg-muted);">Solve 1000+ problems efficiently</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center"
+                style="background-color: var(--accent-dim);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  style="color: var(--accent);">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-medium">Contribute to Open Source</p>
+                <p class="text-sm" style="color: var(--fg-muted);">Give back to the developer community</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 relative" style="background-color: var(--bg-secondary);">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal text-center max-w-2xl mx-auto">
+        <p class="font-mono text-sm mb-2" style="color: var(--accent);">// Get In Touch</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Let's build something together</h2>
+        <p class="text-lg mb-12" style="color: var(--fg-muted);">
+          I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+          <a href="mailto:jbj.jawad@gmail.com" class="btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <span>Send Email</span>
+          </a>
+          <a href="https://github.com/junaidr04" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/junaid-bin-jahangir-70712232a" target="_blank" rel="noopener noreferrer"
+            class="btn-secondary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t" style="border-color: var(--border);">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm" style="color: var(--fg-muted);">
+          Designed & Built by Junaid Bin Jahangir
+        </p>
+        <p class="font-mono text-sm" style="color: var(--fg-muted);">
+          © 2026 — All rights reserved
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
